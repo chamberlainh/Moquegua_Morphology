@@ -32,7 +32,7 @@
 #     tests with 95% CIs and Hedges' g, all on the same 344 complete cases
 #     (Supplementary_Period_Comparisons.xlsx, Figure4_traits_by_period.png).
 # 16. Pillai's test throughout.
-# 17. Chen Chen (M1, M43) vs Omo (M12), M10 excluded: Wilcoxon + effect size r
+# 17. Chen Chen (M1, M43, M10) vs Omo (M12), Wilcoxon + effect size r
 #     (Supplementary_ChenChen_vs_Omo.xlsx).
 # 18. Saved outputs that were console-only: Supplementary_Period_MANOVA.xlsx,
 #     MANOVA + univariate sheets in TukeyHSD_M7_Transition.xlsx, Supplementary_CDA.xlsx.
@@ -2398,7 +2398,7 @@ ggplot(pc_scores_labeled, aes(x = Site_label, y = PC1, fill = Period)) +
 pc_scores_labeled <- pc_scores_labeled %>%
   mutate(Style_Group = case_when(
     # REVISION 22-Oct: two groups; M10 excluded from this comparison (decision 22 Oct)
-    Site %in% c("M1", "M43") ~ "Chen Chen",
+    Site %in% c("M1", "M43", "M10") ~ "Chen Chen",
     Site == "M12" ~ "Omo",
     TRUE ~ NA_character_
   ))
