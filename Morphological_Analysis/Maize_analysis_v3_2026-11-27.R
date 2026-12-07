@@ -115,6 +115,12 @@ period_legend <- function(period) {
   setNames(paste0(period_culture[period_levels], "\n", period_levels, ", n = ", n), period_levels)
 }
 
+# Period legend for the scatter plots (Figures 3 and 5): solid keys, space between entries
+period_guide <- list(
+  guides(colour = guide_legend(byrow = TRUE, override.aes = list(size = 3, alpha = 1))),
+  theme(legend.spacing.y = unit(6, "pt"), legend.text = element_text(lineheight = 0.9))
+)
+
 # Put a legend inside the plot area (works with old and new ggplot2)
 legend_inside <- function(x, y) {
   if (packageVersion("ggplot2") >= "3.5.0") {
@@ -240,7 +246,9 @@ if (FALSE) {
 
 
 # Make sure 'Site' is a factor
-mh_data$Site <- as.factor(mh_data$Site)
+# FIX 7-Dec: was mh_data$Site, which does not exist yet at this point (the script only ran in a
+# session where mh_data was left over from an earlier run)
+maize_data$Site <- as.factor(maize_data$Site)
 
 # 4. Define which morphological traits you want in the MANOVA
 #    Adjust as needed to match your actual column names
@@ -699,9 +707,13 @@ mh_p <- mh_long %>%
   summarise(p = anova(lm(Value ~ Site))$`Pr(>F)`[1], .groups = "drop") %>%
   mutate(label = p_label(p))
 
+mh_n <- table(droplevels(mh_long$Site[mh_long$Trait == fig_trait_order[1]]))  # FIGURES 7-Dec: n per site
+mh_site_labels <- setNames(paste0(names(mh_n), "\n(", mh_n, ")"), names(mh_n))  # n in brackets under each site
+
 mh_fig <- function(trait_set) {
   d <- filter(mh_long, Trait %in% trait_set)
   ggplot(d, aes(Site, Value)) +
+    scale_x_discrete(labels = mh_site_labels) +
     geom_boxplot(outlier.shape = NA, fill = period_cols["MH"], alpha = 0.6) +
     geom_jitter(width = 0.15, alpha = 0.3, size = 0.8) +
     geom_text(data = filter(mh_p, Trait %in% trait_set), aes(x = -Inf, y = Inf, label = label),
@@ -1057,25 +1069,35 @@ cda_load <- data.frame(Trait = fig_trait_labels[rownames(cda$structure)],
                        Can1 = cda$structure[, 1], Can2 = cda$structure[, 2])
 k5 <- 0.8 * max(abs(c(cda_scores$Can1, cda_scores$Can2))) / max(abs(as.matrix(cda_load[, 2:3])))
 
-fig5 <- ggplot(cda_scores, aes(Can1, Can2)) +
+# FIGURES 7-Dec: trait and site labels in ONE repel layer so they push each other apart
+# (trait labels grey italic at the arrow tips, site labels bold at the site means).
+fig5_labels <- bind_rows(
+  data.frame(x = cda_load$Can1 * k5, y = cda_load$Can2 * k5, label = cda_load$Trait,
+             face = "italic", col = "grey35"),
+  data.frame(x = cda_means$Can1, y = cda_means$Can2, label = as.character(cda_means$Site),
+             face = "bold", col = "black"))
+cda_scores_plot <- cda_scores[order(cda_scores$Period == "MH", decreasing = TRUE), ]  # MH drawn first
+
+fig5 <- ggplot(cda_scores_plot, aes(Can1, Can2)) +
   geom_hline(yintercept = 0, colour = "grey80") + geom_vline(xintercept = 0, colour = "grey80") +
-  geom_point(aes(colour = Period), alpha = 0.45, size = 1.2) +
+  geom_point(aes(colour = Period), alpha = 0.6, size = 1.4) +
   geom_segment(data = cda_load, aes(x = 0, y = 0, xend = Can1 * k5, yend = Can2 * k5),
-               arrow = arrow(length = unit(0.15, "cm")), colour = "grey30") +
-  geom_text_repel(data = cda_load, aes(x = Can1 * k5, y = Can2 * k5, label = Trait),
-                  size = 3, colour = "grey20", min.segment.length = Inf) +
+               arrow = arrow(length = unit(0.15, "cm")), colour = "grey40") +
   geom_point(data = cda_means, aes(fill = Period), shape = 21, size = 3.5, colour = "black") +
-  geom_label_repel(data = cda_means, aes(label = Site), size = 3, label.size = 0,
-                   fill = alpha("white", 0.7), min.segment.length = 0) +
+  geom_text_repel(data = fig5_labels, aes(x = x, y = y, label = label, fontface = face),
+                  colour = fig5_labels$col, size = 3, box.padding = 0.5, point.padding = 0.3,
+                  force = 3, max.overlaps = Inf, min.segment.length = 0.3,
+                  segment.colour = "grey60", bg.colour = "white", bg.r = 0.15, seed = 1) +
   scale_colour_manual(values = period_cols, labels = period_legend(cda_scores$Period),  # FIGURES 7-Dec
                       drop = FALSE) +
   scale_fill_manual(values = period_cols, guide = "none") +
   labs(x = paste0("Can1 (", round(cda_pct[1], 1), "%)"),
        y = paste0("Can2 (", round(cda_pct[2], 1), "%)"), colour = NULL) +
   coord_equal() +
-  theme_maize
+  theme_maize +
+  period_guide
 print(fig5)
-save_fig(fig5, "Figure5_CDA_Traits_Sites.png", height = 5.5)
+save_fig(fig5, "Figure5_CDA_Traits_Sites.png", height = 4.6)
 
 # FIGURES 27-Nov: exploratory plots, not in the paper (CDA without weight)
 if (SHOW_EXPLORATORY) {
@@ -2158,9 +2180,10 @@ pca_load <- data.frame(Trait = c(Length = "Length (mm)", Diameter = "Diameter (m
                        PC1 = -morpho_pca$rotation[, 1], PC2 = morpho_pca$rotation[, 2])
 k3 <- 0.8 * max(abs(as.matrix(pca_scores_fig[, 1:2]))) / max(abs(as.matrix(pca_load[, 2:3])))
 
+pca_scores_fig <- pca_scores_fig[order(pca_scores_fig$Period == "MH", decreasing = TRUE), ]  # FIGURES 7-Dec: MH drawn first so the small groups sit on top
 fig3 <- ggplot(pca_scores_fig, aes(PC1, PC2)) +
   geom_hline(yintercept = 0, colour = "grey80") + geom_vline(xintercept = 0, colour = "grey80") +
-  geom_point(aes(colour = Period), alpha = 0.6, size = 1.4) +
+  geom_point(aes(colour = Period), alpha = 0.8, size = 1.6) +
   geom_segment(data = pca_load, aes(x = 0, y = 0, xend = PC1 * k3, yend = PC2 * k3),
                arrow = arrow(length = unit(0.15, "cm")), colour = "grey30") +
   geom_text_repel(data = pca_load, aes(x = PC1 * k3, y = PC2 * k3, label = Trait),
@@ -2169,7 +2192,8 @@ fig3 <- ggplot(pca_scores_fig, aes(PC1, PC2)) +
                       drop = FALSE) +
   labs(x = paste0("PC1 (", pca_var[1], "%)"), y = paste0("PC2 (", pca_var[2], "%)"), colour = NULL) +
   coord_equal() +
-  theme_maize
+  theme_maize +
+  period_guide
 print(fig3)
 save_fig(fig3, "Figure3_PCA_biplot.png", height = 5.5)
 write_xlsx(list(Variance = data.frame(PC = colnames(morpho_pca$x),
