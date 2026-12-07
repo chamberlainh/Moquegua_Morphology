@@ -4,7 +4,7 @@ Datasheets, analysis script and R project for the cob-trait analyses in the pape
 
 ## How to run
 
-Open `Moquegua_Morphology.Rproj`, then run `Maize_analysis_v3_2026-11-27.R` from top to bottom. The script reads the three data files below and writes every supplementary table and Figures 3, 4, 5, 7 and 8 to this folder. Plots that were explored but are not in the paper are switched off; set `SHOW_EXPLORATORY <- TRUE` near the top of the script to draw them.
+Open `Moquegua_Morphology.Rproj`, then run `Maize_analysis_v3_2026-11-27.R` from top to bottom. The script reads the three data files below and saves each output straight to its folder: Figures 3, 4, 5, 7 and 8 to `Figures/`, the supplementary tables to `Supplementary/`, exploratory outputs to `Exploratory/`, and the Table 2 source to this folder. Plots that were explored but are not in the paper are switched off; set `SHOW_EXPLORATORY <- TRUE` near the top of the script to draw them.
 
 ## Data files
 
@@ -37,9 +37,9 @@ First-phase cobs were measured directly; second-phase cupule traits were measure
 
 ## Outputs written by the script
 
-Supplementary tables cited in the paper (copies in `Supplementary/`): `Supplementary_Morphology_Stats.xlsx`, `Supplementary_PCA.xlsx`, `Supplementary_Period_MANOVA.xlsx`, `Supplementary_Period_Comparisons.xlsx`, `Supplementary_CDA.xlsx`, `Supplementary_MH_Traits_with_AllSites.xlsx`, `Supplementary_LIP_Traits_with_AllSites.xlsx`, `Supplementary_ChenChen_vs_Omo.xlsx`, `Table2_Summary_by_Period_344.xlsx`.
+Supplementary tables cited in the paper (saved to `Supplementary/`): `Supplementary_Morphology_Stats.xlsx`, `Supplementary_PCA.xlsx`, `Supplementary_Period_MANOVA.xlsx`, `Supplementary_Period_Comparisons.xlsx`, `Supplementary_CDA.xlsx`, `Supplementary_MH_Traits_with_AllSites.xlsx`, `Supplementary_LIP_Traits_with_AllSites.xlsx`, `Supplementary_ChenChen_vs_Omo.xlsx`. Table 2 source (saved here): `Table2_Summary_by_Period_344.xlsx`.
 
-Figures (copies in `Figures/`): `Figure3_PCA_biplot.png`, `Figure4_traits_by_period.png`, `Figure5_CDA_Traits_Sites.png`, `Figure7_Cob_Dimensions_MH.png`, `Figure8_Cupule_Characteristics_MH.png`.
+Figures (saved to `Figures/`): `Figure3_PCA_biplot.png`, `Figure4_traits_by_period.png`, `Figure5_CDA_Traits_Sites.png`, `Figure7_Cob_Dimensions_MH.png`, `Figure8_Cupule_Characteristics_MH.png`.
 
 ## Exploratory/
 
@@ -53,4 +53,4 @@ Results from exploratory analyses, kept for transparency. **Not used in the pape
 | `Exploratory/Summary_Traits_By_Period.xlsx` | Earlier summary statistics of each trait by period; the paper's Table 2 uses `Table2_Summary_by_Period_344.xlsx` (the 344 analyzed cobs) |
 | `Exploratory/Trait_Summary_AMS.xlsx` | Trait summaries for the 20 AMS-dated cobs only (descriptive; too few cobs per period for tests) |
 
-The script still writes these five files to this folder when it runs; the copies in `Exploratory/` are the reference versions.
+The script saves four of these to `Exploratory/` when it runs; `Style_PC1_Comparison_Results.xlsx` comes from an earlier version of the analysis and is kept for reference.
