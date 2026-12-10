@@ -64,6 +64,12 @@
 # 27. Legends name the LIP group "Tumilaca" (figures and tables); the manuscript text keeps
 #     "Tumilaca-style" when referring to the culture.
 # 28. Figure 4 has no x-axis labels; the fill colours and the legend identify the groups.
+# 29. Table 2 source now holds every value in the published Table 2 (n, mean +/- SD, range,
+#     CV, pairwise differences and Hedges' g, cupule depth) and is saved to
+#     Figures/Table_2_Summary_Stats_source.xlsx, next to the table (was
+#     Morphological_Analysis/Table2_Summary_by_Period_344.xlsx). Marked "# TABLE 2 10-Dec".
+# 30. File names use Figure_N_ and Table_N_ (e.g. Figure_4_traits_by_period.png), to match
+#     Figure_1, Figure_2 and Figure_6.
 
 # =============================================================================
 
@@ -165,7 +171,7 @@ theme_maize <- theme_bw(base_size = 11) +
 # figure instructions and change width/format here only.
 # FIGURES 7-Dec: output folders (paths relative to Morphological_Analysis/, where the .Rproj is).
 # Paper figures go to Figures/, supplementary tables to Supplementary/, and outputs not used in
-# the paper to Morphological_Analysis/Exploratory/. Table 2 source stays in this folder.
+# the paper to Morphological_Analysis/Exploratory/. The Table 2 source goes to Figures/.
 out_fig  <- file.path("..", "Figures")
 out_supp <- file.path("..", "Supplementary")
 out_expl <- "Exploratory"
@@ -751,91 +757,91 @@ save_fig(fig8, "Figure_8_Cupule_Characteristics_MH.png", height = 3.5)
 maize_data$Surface_Area <- maize_data$`Mean_Cupule_Width(mm)` * maize_data$`Mean_cupule_height(mm)`
 # FIGURES 27-Nov: exploratory plots, not in the paper (individual ANOVA boxplots by site)
 if (SHOW_EXPLORATORY) {
-# Plot individual anovas for stat_compare_means
-
-# Cob Length
-ggplot(maize_data, aes(x = Site, y = Length_mm)) +
-  geom_boxplot() +
-  stat_compare_means(method = "anova", label.y = max(maize_data$Length_mm, na.rm = TRUE)) +
-  theme_bw() +
-  ggtitle("Cob Length (mm) by Site")
-
-# Cob Diameter
-ggplot(maize_data, aes(x = Site, y = Diameter_mm)) +
-  geom_boxplot() +
-  stat_compare_means(method = "anova", label.y = max(maize_data$Diameter_mm, na.rm = TRUE)) +
-  theme_bw() +
-  ggtitle("Cob Diameter (mm) by Site")
-
-# Cupule Number
-ggplot(maize_data, aes(x = Site, y = Cupule_number)) +
-  geom_boxplot() +
-  stat_compare_means(method = "anova", label.y = max(maize_data$Cupule_number, na.rm = TRUE)) +
-  theme_bw() +
-  ggtitle("Cupule Number (circumference) by Site")
-
-# Cupule Width
-ggplot(maize_data, aes(x = Site, y = `Mean_Cupule_Width(mm)`)) +
-  geom_boxplot() +
-  stat_compare_means(method = "anova", label.y = max(maize_data$`Mean_Cupule_Width(mm)`, na.rm = TRUE)) +
-  theme_bw() +
-  ggtitle("Mean Cupule Width (mm) by Site")
-
-# Cupule Height
-ggplot(maize_data, aes(x = Site, y = `Mean_cupule_height(mm)`)) +
-  geom_boxplot() +
-  stat_compare_means(method = "anova", label.y = max(maize_data$`Mean_cupule_height(mm)`, na.rm = TRUE)) +
-  theme_bw() +
-  ggtitle("Mean Cupule Height (mm) by Site")
-
-
-# cupule surface area
-
-
-# Surface Area by Site
-ggplot(maize_data, aes(x = Site, y = Surface_Area)) +
-  geom_boxplot() +
-  stat_compare_means(method = "anova", label.y = max(maize_data$Surface_Area, na.rm = TRUE)) +
-  theme_bw() +
-  ggtitle("Cupule Surface Area (mm^2) by Site") +
-  ylab("Surface Area (mm²)")
-
-
-# Calculate counts per site
-site_counts <- maize_data %>%
-  group_by(Site) %>%
-  summarise(n = n())
-
-# Merge counts back into the main data for plotting
-maize_data_with_counts <- maize_data %>%
-  left_join(site_counts, by = "Site")
-
-# Plot with counts
-ggplot(maize_data_with_counts, aes(x = Site, y = Length_mm)) +
-  geom_boxplot() +
-  stat_compare_means(method = "anova", label.y = max(maize_data_with_counts$Length_mm, na.rm = TRUE)) +
-  geom_text(data = site_counts, aes(x = Site, y = 0, label = paste0("n=", n)), vjust = 1.5, size = 3) +
-  theme_bw() +
-  ggtitle("Cob Length (mm) by Site") +
-  ylab("Length (mm)")
-
-
-
-
-# Mean Kernel Row Number
-ggplot(maize_data, aes(x = Site, y = Mean_kernel_row)) +
-  geom_boxplot() +
-  stat_compare_means(method = "anova", label.y = max(maize_data$Mean_kernel_row, na.rm = TRUE)) +
-  theme_bw() +
-  ggtitle("Mean Kernel Row Number by Site")
-
-# Weight
-ggplot(maize_data, aes(x = Site, y = Total_Wt_g)) +
-  geom_boxplot() +
-  stat_compare_means(method = "anova", label.y = max(maize_data$Total_Wt_g, na.rm = TRUE)) +
-  theme_bw() +
-  ggtitle("Cob Weight (g) by Site")
-
+  # Plot individual anovas for stat_compare_means
+  
+  # Cob Length
+  ggplot(maize_data, aes(x = Site, y = Length_mm)) +
+    geom_boxplot() +
+    stat_compare_means(method = "anova", label.y = max(maize_data$Length_mm, na.rm = TRUE)) +
+    theme_bw() +
+    ggtitle("Cob Length (mm) by Site")
+  
+  # Cob Diameter
+  ggplot(maize_data, aes(x = Site, y = Diameter_mm)) +
+    geom_boxplot() +
+    stat_compare_means(method = "anova", label.y = max(maize_data$Diameter_mm, na.rm = TRUE)) +
+    theme_bw() +
+    ggtitle("Cob Diameter (mm) by Site")
+  
+  # Cupule Number
+  ggplot(maize_data, aes(x = Site, y = Cupule_number)) +
+    geom_boxplot() +
+    stat_compare_means(method = "anova", label.y = max(maize_data$Cupule_number, na.rm = TRUE)) +
+    theme_bw() +
+    ggtitle("Cupule Number (circumference) by Site")
+  
+  # Cupule Width
+  ggplot(maize_data, aes(x = Site, y = `Mean_Cupule_Width(mm)`)) +
+    geom_boxplot() +
+    stat_compare_means(method = "anova", label.y = max(maize_data$`Mean_Cupule_Width(mm)`, na.rm = TRUE)) +
+    theme_bw() +
+    ggtitle("Mean Cupule Width (mm) by Site")
+  
+  # Cupule Height
+  ggplot(maize_data, aes(x = Site, y = `Mean_cupule_height(mm)`)) +
+    geom_boxplot() +
+    stat_compare_means(method = "anova", label.y = max(maize_data$`Mean_cupule_height(mm)`, na.rm = TRUE)) +
+    theme_bw() +
+    ggtitle("Mean Cupule Height (mm) by Site")
+  
+  
+  # cupule surface area
+  
+  
+  # Surface Area by Site
+  ggplot(maize_data, aes(x = Site, y = Surface_Area)) +
+    geom_boxplot() +
+    stat_compare_means(method = "anova", label.y = max(maize_data$Surface_Area, na.rm = TRUE)) +
+    theme_bw() +
+    ggtitle("Cupule Surface Area (mm^2) by Site") +
+    ylab("Surface Area (mm²)")
+  
+  
+  # Calculate counts per site
+  site_counts <- maize_data %>%
+    group_by(Site) %>%
+    summarise(n = n())
+  
+  # Merge counts back into the main data for plotting
+  maize_data_with_counts <- maize_data %>%
+    left_join(site_counts, by = "Site")
+  
+  # Plot with counts
+  ggplot(maize_data_with_counts, aes(x = Site, y = Length_mm)) +
+    geom_boxplot() +
+    stat_compare_means(method = "anova", label.y = max(maize_data_with_counts$Length_mm, na.rm = TRUE)) +
+    geom_text(data = site_counts, aes(x = Site, y = 0, label = paste0("n=", n)), vjust = 1.5, size = 3) +
+    theme_bw() +
+    ggtitle("Cob Length (mm) by Site") +
+    ylab("Length (mm)")
+  
+  
+  
+  
+  # Mean Kernel Row Number
+  ggplot(maize_data, aes(x = Site, y = Mean_kernel_row)) +
+    geom_boxplot() +
+    stat_compare_means(method = "anova", label.y = max(maize_data$Mean_kernel_row, na.rm = TRUE)) +
+    theme_bw() +
+    ggtitle("Mean Kernel Row Number by Site")
+  
+  # Weight
+  ggplot(maize_data, aes(x = Site, y = Total_Wt_g)) +
+    geom_boxplot() +
+    stat_compare_means(method = "anova", label.y = max(maize_data$Total_Wt_g, na.rm = TRUE)) +
+    theme_bw() +
+    ggtitle("Cob Weight (g) by Site")
+  
 }  # end exploratory block
 
 
@@ -964,80 +970,80 @@ head(cda$scores)
 
 # FIGURES 27-Nov: exploratory plots, not in the paper (base-R CDA scatter)
 if (SHOW_EXPLORATORY) {
-# TEST FOR PUB
-while (dev.cur() > 1) dev.off()
-
-# Extract scores and manually add the Site info
-# Extract the model frame used in MANOVA
-model_data <- model.frame(manova_model)
-
-# Add Site to the CDA scores
-scores <- cda$scores
-scores$Site <- model_data$Site  # This will match row-for-row
-scores$Site <- as.factor(scores$Site)
-
-
-# Now safely get the levels
-site_levels <- levels(scores$Site)
-n_sites <- length(site_levels)
-
-# Colors and symbols
-colors <- 1:n_sites
-pch_vals <- 1:n_sites
-
-# Extract eigenvalues and compute proportion of variance
-eig_vals <- cda$eigenvalues
-var_explained <- eig_vals / sum(eig_vals) * 100
-
-# Round for display
-can1_percent <- round(var_explained[1], 1)
-can2_percent <- round(var_explained[2], 1)
-
-xlab <- paste0("Can1 (", can1_percent, "%)")
-ylab <- paste0("Can2 (", can2_percent, "%)")
-
-
-
-# FIX 22-Oct: title() was called before plot() existed; labels now passed to plot() below
-plot(
-  scores$Can1, scores$Can2,
-  col = colors[scores$Site],
-  pch = pch_vals[scores$Site],
-  xlab = xlab,  # FIX 22-Oct: was hard-coded "Can1 (74.2%)" from an older run
-  ylab = ylab,  # FIX 22-Oct: was hard-coded "Can2 (12.6%)"
-  main = "CDA Trait Differences Across Sites"
-)
-
-# Legend
-legend("topright",
-       legend = site_levels,
-       col = colors,
-       pch = pch_vals,
-       title = "Site",
-       cex = 0.8)
-
-# Extract trait loadings for the first two canonical dimensions
-trait_loadings <- cda$structure[, 1:2]
-# Scale loadings for visualization
-arrow_scale <- 5  # Adjust as needed
-trait_loadings_scaled <- trait_loadings * arrow_scale
-# Add arrows
-arrows(
-  x0 = 0, y0 = 0,
-  x1 = trait_loadings_scaled[, 1],
-  y1 = trait_loadings_scaled[, 2],
-  length = 0.1, col = "darkgray", lwd = 1.5
-)
-
-# Add trait labels at end of arrows
-text(
-  x = trait_loadings_scaled[, 1],
-  y = trait_loadings_scaled[, 2],
-  labels = rownames(trait_loadings),
-  col = "black",
-  cex = 0.9,
-  pos = 4
-)
+  # TEST FOR PUB
+  while (dev.cur() > 1) dev.off()
+  
+  # Extract scores and manually add the Site info
+  # Extract the model frame used in MANOVA
+  model_data <- model.frame(manova_model)
+  
+  # Add Site to the CDA scores
+  scores <- cda$scores
+  scores$Site <- model_data$Site  # This will match row-for-row
+  scores$Site <- as.factor(scores$Site)
+  
+  
+  # Now safely get the levels
+  site_levels <- levels(scores$Site)
+  n_sites <- length(site_levels)
+  
+  # Colors and symbols
+  colors <- 1:n_sites
+  pch_vals <- 1:n_sites
+  
+  # Extract eigenvalues and compute proportion of variance
+  eig_vals <- cda$eigenvalues
+  var_explained <- eig_vals / sum(eig_vals) * 100
+  
+  # Round for display
+  can1_percent <- round(var_explained[1], 1)
+  can2_percent <- round(var_explained[2], 1)
+  
+  xlab <- paste0("Can1 (", can1_percent, "%)")
+  ylab <- paste0("Can2 (", can2_percent, "%)")
+  
+  
+  
+  # FIX 22-Oct: title() was called before plot() existed; labels now passed to plot() below
+  plot(
+    scores$Can1, scores$Can2,
+    col = colors[scores$Site],
+    pch = pch_vals[scores$Site],
+    xlab = xlab,  # FIX 22-Oct: was hard-coded "Can1 (74.2%)" from an older run
+    ylab = ylab,  # FIX 22-Oct: was hard-coded "Can2 (12.6%)"
+    main = "CDA Trait Differences Across Sites"
+  )
+  
+  # Legend
+  legend("topright",
+         legend = site_levels,
+         col = colors,
+         pch = pch_vals,
+         title = "Site",
+         cex = 0.8)
+  
+  # Extract trait loadings for the first two canonical dimensions
+  trait_loadings <- cda$structure[, 1:2]
+  # Scale loadings for visualization
+  arrow_scale <- 5  # Adjust as needed
+  trait_loadings_scaled <- trait_loadings * arrow_scale
+  # Add arrows
+  arrows(
+    x0 = 0, y0 = 0,
+    x1 = trait_loadings_scaled[, 1],
+    y1 = trait_loadings_scaled[, 2],
+    length = 0.1, col = "darkgray", lwd = 1.5
+  )
+  
+  # Add trait labels at end of arrows
+  text(
+    x = trait_loadings_scaled[, 1],
+    y = trait_loadings_scaled[, 2],
+    labels = rownames(trait_loadings),
+    col = "black",
+    cex = 0.9,
+    pos = 4
+  )
 }  # end exploratory block
 
 
@@ -1112,61 +1118,61 @@ save_fig(fig5, "Figure_5_CDA_Traits_Sites.png", height = 4.6)
 
 # FIGURES 27-Nov: exploratory plots, not in the paper (CDA without weight)
 if (SHOW_EXPLORATORY) {
-# TRY WITHOUT WEIGHT BC Not Stat Sig 
-
-# Fit MANOVA model with all traits
-maize_data_no_outlier <- maize_data  # REVISION 22-Oct: no positional exclusion
-
-
-manova_model <- manova(cbind(
-  Length_mm,
-  Diameter_mm,
-  Cupule_number,
-  `Mean_Cupule_Width(mm)`,
-  `Mean_cupule_height(mm)`,
-  Mean_kernel_row
-) ~ Site, data = maize_data_no_outlier)
-
-# Canonical Discriminant Analysis
-cda <- candisc(manova_model)
-
-# View canonical scores (for plotting, etc.)
-head(cda$scores)
-# summary(scores$Can2)  # REVISION 22-Oct: 'scores' not yet defined here
-
-# Where is the M10 outlier?
-#outlier_row <- scores[which.min(scores$Can2), ]
-#print(outlier_row)
-
-scores <- cda$scores
-
-scores <- cda$scores
-plot(scores$Can1, scores$Can2, col = scores$Site,
-     pch = as.numeric(scores$Site),
-     xlab = "Can1", ylab = "Can2", main = "CDA Scores by Site")
-
-# Set legend as factor
-maize_data_no_outlier$Site <- factor(maize_data_no_outlier$Site)
-
-# Plot canonical variates with custom axis limits
-plot(cda,
-     main = "CDA for Significant Traits Across Sites (No Weight)",
-     xlim = c(-8, 14),
-     ylim = c(-8, 8),
-     cex = 5.0  # Increase this for larger point symbols
-)
-
-# Add legend
-legend(
-  "bottomright",
-  legend = levels(maize_data_no_outlier$Site),
-  pch = 1:length(levels(maize_data_no_outlier$Site)),
-  col = 1:length(levels(maize_data_no_outlier$Site)),
-  title = "Site", 
-  cex = 0.6, 
-  bty = "n"
-)
-
+  # TRY WITHOUT WEIGHT BC Not Stat Sig 
+  
+  # Fit MANOVA model with all traits
+  maize_data_no_outlier <- maize_data  # REVISION 22-Oct: no positional exclusion
+  
+  
+  manova_model <- manova(cbind(
+    Length_mm,
+    Diameter_mm,
+    Cupule_number,
+    `Mean_Cupule_Width(mm)`,
+    `Mean_cupule_height(mm)`,
+    Mean_kernel_row
+  ) ~ Site, data = maize_data_no_outlier)
+  
+  # Canonical Discriminant Analysis
+  cda <- candisc(manova_model)
+  
+  # View canonical scores (for plotting, etc.)
+  head(cda$scores)
+  # summary(scores$Can2)  # REVISION 22-Oct: 'scores' not yet defined here
+  
+  # Where is the M10 outlier?
+  #outlier_row <- scores[which.min(scores$Can2), ]
+  #print(outlier_row)
+  
+  scores <- cda$scores
+  
+  scores <- cda$scores
+  plot(scores$Can1, scores$Can2, col = scores$Site,
+       pch = as.numeric(scores$Site),
+       xlab = "Can1", ylab = "Can2", main = "CDA Scores by Site")
+  
+  # Set legend as factor
+  maize_data_no_outlier$Site <- factor(maize_data_no_outlier$Site)
+  
+  # Plot canonical variates with custom axis limits
+  plot(cda,
+       main = "CDA for Significant Traits Across Sites (No Weight)",
+       xlim = c(-8, 14),
+       ylim = c(-8, 8),
+       cex = 5.0  # Increase this for larger point symbols
+  )
+  
+  # Add legend
+  legend(
+    "bottomright",
+    legend = levels(maize_data_no_outlier$Site),
+    pch = 1:length(levels(maize_data_no_outlier$Site)),
+    col = 1:length(levels(maize_data_no_outlier$Site)),
+    title = "Site", 
+    cex = 0.6, 
+    bty = "n"
+  )
+  
 }  # end exploratory block
 
 
@@ -1244,45 +1250,45 @@ maize_data$Time_Period <- case_when(
 
 # FIGURES 27-Nov: exploratory plots, not in the paper (boxplots by site and period)
 if (SHOW_EXPLORATORY) {
-# Boxplot for Length with Time Period as fill
-ggplot(maize_data, aes(x = Site, y = Length_mm, fill = Time_Period)) +
-  geom_boxplot(outlier.shape = NA) +
-  geom_jitter(width = 0.2, alpha = 0.4) +
-  scale_fill_manual(values = c("LF" = "lightblue", "LF/MH" = "orange", "LIP" = "green", "MH" = "purple")) +
-  theme_minimal() +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
-  labs(title = "Distribution of Cob Length by Site and Time Period",
-       x = "Site",
-       y = "Length (mm)",
-       fill = "Time Period")
-
-
-# Boxplot for Weight with Time Period as fill
-ggplot(maize_data, aes(x = Site, y = Total_Wt_g, fill = Time_Period)) +
-  geom_boxplot(outlier.shape = NA) +
-  geom_jitter(width = 0.2, alpha = 0.4) +
-  scale_fill_manual(values = c("LF" = "lightblue", "LF/MH" = "orange", "LIP" = "green", "MH" = "purple")) +
-  theme_minimal() +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
-  labs(title = "Distribution of Cob Weight by Site and Time Period",
-       x = "Site",
-       y = "Weight (g)",
-       fill = "Time Period")
-
-
-
-# Boxplot for Diameter_mm with Time Period as fill
-ggplot(maize_data, aes(x = Site, y = Diameter_mm, fill = Time_Period)) +
-  geom_boxplot(outlier.shape = NA) +
-  geom_jitter(width = 0.2, alpha = 0.4) +
-  scale_fill_manual(values = c("LF" = "lightblue", "LF/MH" = "orange", "LIP" = "green", "MH" = "purple")) +
-  theme_minimal() +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
-  labs(title = "Distribution of Cob Diameter by Site and Time Period",
-       x = "Site",
-       y = "Diameter (mm)",
-       fill = "Time Period")
-
+  # Boxplot for Length with Time Period as fill
+  ggplot(maize_data, aes(x = Site, y = Length_mm, fill = Time_Period)) +
+    geom_boxplot(outlier.shape = NA) +
+    geom_jitter(width = 0.2, alpha = 0.4) +
+    scale_fill_manual(values = c("LF" = "lightblue", "LF/MH" = "orange", "LIP" = "green", "MH" = "purple")) +
+    theme_minimal() +
+    theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+    labs(title = "Distribution of Cob Length by Site and Time Period",
+         x = "Site",
+         y = "Length (mm)",
+         fill = "Time Period")
+  
+  
+  # Boxplot for Weight with Time Period as fill
+  ggplot(maize_data, aes(x = Site, y = Total_Wt_g, fill = Time_Period)) +
+    geom_boxplot(outlier.shape = NA) +
+    geom_jitter(width = 0.2, alpha = 0.4) +
+    scale_fill_manual(values = c("LF" = "lightblue", "LF/MH" = "orange", "LIP" = "green", "MH" = "purple")) +
+    theme_minimal() +
+    theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+    labs(title = "Distribution of Cob Weight by Site and Time Period",
+         x = "Site",
+         y = "Weight (g)",
+         fill = "Time Period")
+  
+  
+  
+  # Boxplot for Diameter_mm with Time Period as fill
+  ggplot(maize_data, aes(x = Site, y = Diameter_mm, fill = Time_Period)) +
+    geom_boxplot(outlier.shape = NA) +
+    geom_jitter(width = 0.2, alpha = 0.4) +
+    scale_fill_manual(values = c("LF" = "lightblue", "LF/MH" = "orange", "LIP" = "green", "MH" = "purple")) +
+    theme_minimal() +
+    theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+    labs(title = "Distribution of Cob Diameter by Site and Time Period",
+         x = "Site",
+         y = "Diameter (mm)",
+         fill = "Time Period")
+  
 }  # end exploratory block
 
 
@@ -2219,14 +2225,14 @@ scores$Site <- morpho_wide$Site
 
 # FIGURES 27-Nov: exploratory plots, not in the paper (PCA coloured by site)
 if (SHOW_EXPLORATORY) {
-# Step 5 (optional): Plot the first two principal components
-
-ggplot(scores, aes(x = PC1, y = PC2, color = Site)) +
-  geom_point(size = 3, alpha = 0.8) +
-  theme_minimal() +
-  labs(title = "PCA of Ancient Maize Cob Morphology by Site",
-       x = paste0("PC1 (", round(summary(morpho_pca)$importance[2,1]*100, 1), "%)"),
-       y = paste0("PC2 (", round(summary(morpho_pca)$importance[2,2]*100, 1), "%)"))
+  # Step 5 (optional): Plot the first two principal components
+  
+  ggplot(scores, aes(x = PC1, y = PC2, color = Site)) +
+    geom_point(size = 3, alpha = 0.8) +
+    theme_minimal() +
+    labs(title = "PCA of Ancient Maize Cob Morphology by Site",
+         x = paste0("PC1 (", round(summary(morpho_pca)$importance[2,1]*100, 1), "%)"),
+         y = paste0("PC2 (", round(summary(morpho_pca)$importance[2,2]*100, 1), "%)"))
 }  # end exploratory block
 
 
@@ -2842,20 +2848,78 @@ fig4 <- cc_data %>%
 print(fig4)
 save_fig(fig4, "Figure_4_traits_by_period.png", height = 5)
 
-## Update Table 2 for summary stats
-cc <- maize_data %>%
-  dplyr::select(Period, Length_mm, Diameter_mm, Cupule_number,
-                `Mean_Cupule_Width(mm)`, `Mean_cupule_height(mm)`,
-                Mean_kernel_row, Total_Wt_g) %>%
-  filter(complete.cases(.))
+## Table 2 source (TABLE 2 10-Dec) ---------------------------------------------
+# Every value in the published Table 2 (Figures/Revision_Table_2_Summary_Stats.pptx):
+# n, mean +/- SD, range and CV by period, plus the Games-Howell differences (later minus
+# earlier period, with stars) and Hedges' g from pairwise_df above. Same 344 complete cases.
+tab2_traits <- c("Total_Wt_g" = "Cob weight (g)", "Length_mm" = "Cob length (mm)",
+                 "Diameter_mm" = "Cob diameter (mm)", "Mean_kernel_row" = "Kernel row number (count)",
+                 "Cupule_number" = "Cupule number (count)", "Mean_cupule_height(mm)" = "Cupule height (mm)",
+                 "Mean_Cupule_Width(mm)" = "Cupule width (mm)")
+tab2_groups <- c("LF", "LF/MH", "MH", "LIP", "All")
+tab2_pairs  <- list(c("LF", "LF/MH"), c("LF", "MH"), c("LF/MH", "MH"), c("MH", "LIP"))
+minus <- function(x) gsub("-", "\u2212", x)   # typographic minus, as in the table
+stars <- function(p) ifelse(p < 0.001, "***", ifelse(p < 0.01, "**", ifelse(p < 0.05, "*", "")))
 
-tab2 <- bind_rows(cc %>% mutate(Period = "All"), cc) %>%
+cc <- cc_data %>% dplyr::select(Period, all_of(names(tab2_traits)))
+cc_all <- bind_rows(cc %>% mutate(Period = "All"), cc %>% mutate(Period = as.character(Period)))
+
+# Numeric version (one row per trait and group)
+tab2_numeric <- cc_all %>%
   pivot_longer(-Period, names_to = "Trait", values_to = "Value") %>%
   group_by(Trait, Period) %>%
-  summarise(N = n(),
-            Mean_SD = sprintf("%.2f ± %.2f", mean(Value), sd(Value)),
-            Range = sprintf("%.2f–%.2f", min(Value), max(Value)),
-            .groups = "drop")
-print(tab2, n = Inf)
-write_xlsx(tab2, "Table2_Summary_by_Period_344.xlsx")
+  summarise(n = n(), Mean = mean(Value), SD = sd(Value), Min = min(Value), Max = max(Value),
+            CV_percent = 100 * sd(Value) / mean(Value), .groups = "drop") %>%
+  mutate(Trait = factor(Trait, levels = names(tab2_traits)),
+         Period = factor(Period, levels = tab2_groups)) %>%
+  arrange(Trait, Period)
 
+# Laid out as in the published table: three rows per trait
+tab2_rows <- list()
+for (tr in names(tab2_traits)) {
+  st <- filter(tab2_numeric, Trait == tr)
+  cell <- function(g, what) {
+    r <- st[st$Period == g, ]
+    switch(what,
+           mean  = sprintf("%.2f \u00b1 %.2f", r$Mean, r$SD),
+           range = sprintf("%.2f\u2013%.2f", r$Min, r$Max),
+           cv    = sprintf("%.0f%%", r$CV_percent))
+  }
+  pw <- lapply(tab2_pairs, function(p) {
+    r <- pairwise_df[pairwise_df$Trait == tr & pairwise_df$group1 == p[1] & pairwise_df$group2 == p[2], ]
+    c(diff = minus(paste0(sprintf("%+.2f", r$estimate), stars(r$p.adj))),
+      g    = minus(sprintf("g = %.2f", r$hedges_g)))
+  })
+  for (i in 1:3) {
+    what <- c("mean", "range", "cv")[i]
+    row <- c(Trait = if (i == 1) tab2_traits[[tr]] else "",
+             Statistic = c("Mean \u00b1 SD", "Range", "CV")[i],
+             setNames(sapply(tab2_groups, cell, what = what), tab2_groups),
+             setNames(sapply(pw, function(x) if (i == 1) x[["diff"]] else if (i == 2) x[["g"]] else ""),
+                      sapply(tab2_pairs, paste, collapse = " \u2192 ")))
+    tab2_rows[[length(tab2_rows) + 1]] <- row
+  }
+}
+tab2 <- as.data.frame(do.call(rbind, tab2_rows), check.names = FALSE)
+
+# Cupule depth: MH only (first-permit samples), from depth_summary above
+tab2_depth <- data.frame(
+  Trait = c(sprintf("Cupule depth (mm) (MH only, n = %d)", depth_summary$N), "", ""),
+  Statistic = c("Mean \u00b1 SD", "Range", "CV"),
+  MH = c(sprintf("%.2f \u00b1 %.2f", depth_summary$Mean, depth_summary$SD),
+         sprintf("%.2f\u2013%.2f", depth_summary$Min, depth_summary$Max),
+         sprintf("%.0f%%", 100 * depth_summary$SD / depth_summary$Mean)),
+  check.names = FALSE)
+tab2 <- bind_rows(tab2, tab2_depth)
+tab2[is.na(tab2)] <- "\u2013"
+print(tab2)
+
+write_xlsx(list("Table2" = tab2,
+                "Numeric" = tab2_numeric,
+                "Notes" = data.frame(Note = c(
+                  "Source for the published Table 2; complete cases only (n = 344).",
+                  "Differences: Games-Howell, mean of the later period minus the earlier period; adjusted p: * < 0.05, ** < 0.01, *** < 0.001.",
+                  "g = Hedges' g (later minus earlier). Full results with 95% CIs: Supplementary_Period_Comparisons.xlsx.",
+                  "CV = coefficient of variation (SD / mean), from unrounded values.",
+                  "The shape row (geometric morphometrics, 9 cobs per period) is added by hand; see Revision_Supplementary_3D_Model_Key."))),
+           path = file.path(out_fig, "Table_2_Summary_Stats_source.xlsx"))
