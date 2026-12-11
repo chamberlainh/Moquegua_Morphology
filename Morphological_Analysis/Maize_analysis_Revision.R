@@ -376,12 +376,27 @@ morph_summary_stats <- morphology_long %>%
 
 
 
+# REVISION 11-Dec (R1.8): within- vs between-cob variation in cupule width and height,
+# from the three-point measurements of the 288 first-phase cobs
+raw3 <- read.csv("cleaned_Ancient_Maize_Cob_Data_Sheet.csv", check.names = TRUE)
+wc <- function(cols) {
+  m <- sapply(raw3[, cols], function(x) suppressWarnings(as.numeric(x)))
+  m <- m[complete.cases(m), , drop = FALSE]
+  data.frame(n_cobs = nrow(m),
+             within_cob_SD = round(sqrt(mean(apply(m, 1, var))), 2),
+             between_cob_SD = round(sd(rowMeans(m)), 2))
+}
+within_cob_df <- rbind(
+  cbind(Trait = "Cupule width (mm)",  wc(c("Cupule_width_mm", "Cupule_width_mm.1", "Cupule_width_mm.2"))),
+  cbind(Trait = "Cupule height (mm)", wc(c("Cupule_height_mm", "Cupule_height_mm.1", "Cupule_height_mm.2"))))
+
 # Save
 write_xlsx(
   list(
     "MANOVA_Pillai" = manova_df,
     "Univariate_ANOVAs" = univariate_df,
-    "Summary_Stats" = morph_summary_stats
+    "Summary_Stats" = morph_summary_stats,
+    "Within_cob_variation" = within_cob_df
   ),
   path = file.path(out_supp, "Supplementary_Morphology_Stats.xlsx")
 )
@@ -1453,7 +1468,7 @@ if (FALSE) {
       "Within_MH" = within_mh_df,
       "LIP_vs_Others" = lip_contrast_df
     ),
-    path = "Supplmentary_Period_Contrasts.xlsx"
+    path = file.path(out_expl, "Period_Planned_Contrasts.xlsx")  # 11-Dec: exploratory, not a supplement
   )
   
   
